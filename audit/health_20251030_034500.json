@@ -1,0 +1,64 @@
+{
+  "ts": "20251030_034500",
+  "disk": {
+    "root": "15",
+    "data": "15"
+  },
+  "docker_stats": [
+    {
+      "name": "ffactory-correlation-engine",
+      "cpu": "0.00%",
+      "mem": "0B / 0B"
+    },
+    {
+      "name": "ffactory-neo4j",
+      "cpu": "2.06%",
+      "mem": "560.3MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-media-forensics",
+      "cpu": "0.23%",
+      "mem": "38.56MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-neural-core",
+      "cpu": "0.25%",
+      "mem": "42.26MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-quantum-sec",
+      "cpu": "0.26%",
+      "mem": "33.65MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-ai-reports",
+      "cpu": "0.43%",
+      "mem": "39.14MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-social-intel",
+      "cpu": "0.23%",
+      "mem": "37.74MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-metabase-1",
+      "cpu": "3.07%",
+      "mem": "1.105GiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-db-1",
+      "cpu": "0.00%",
+      "mem": "22.56MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-redis-1",
+      "cpu": "0.89%",
+      "mem": "3.812MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-minio-1",
+      "cpu": "0.07%",
+      "mem": "69.8MiB / 11.68GiB"
+    }
+  ]
+}

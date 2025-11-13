@@ -1,0 +1,130 @@
+name: ffactory
+networks:
+  ffactory_ffactory_net:
+    external: true
+
+services:
+  asr-engine:
+    build:
+      context: ../apps/asr-engine
+      dockerfile: Dockerfile
+    container_name: ffactory_asr
+    env_file: [ ../.env ]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ffactory_ffactory_net
+    ports:
+      - "127.0.0.1:8086:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  nlp:
+    build:
+      context: ../apps/nlp
+      dockerfile: Dockerfile
+    container_name: ffactory_nlp
+    env_file: [ ../.env ]
+    networks:
+      - ffactory_ffactory_net
+    ports:
+      - "127.0.0.1:8000:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  correlation:
+    build:
+      context: ../apps/correlation
+      dockerfile: Dockerfile
+    container_name: ffactory_correlation
+    env_file: [ ../.env ]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - ffactory_ffactory_net
+    ports:
+      - "127.0.0.1:8170:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  vision:
+    build:
+      context: ../apps/vision
+      dockerfile: Dockerfile
+    container_name: ffactory_vision
+    env_file: [ ../.env ]
+    networks:
+      - ffactory_ffactory_net
+    ports:
+      - "127.0.0.1:8081:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  media-forensics:
+    build:
+      context: ../apps/media-forensics
+      dockerfile: Dockerfile
+    container_name: ffactory_media_forensics
+    env_file: [ ../.env ]
+    networks:
+      - ffactory_ffactory_net
+    ports:
+      - "127.0.0.1:8082:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  hashset:
+    build:
+      context: ../apps/hashset
+      dockerfile: Dockerfile
+    container_name: ffactory_hashset
+    env_file: [ ../.env ]
+    networks:
+      - ffactory_ffactory_net
+    ports:
+      - "127.0.0.1:8083:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  social:
+    build:
+      context: ../apps/social
+      dockerfile: Dockerfile
+    container_name: ffactory_social
+    env_file: [ ../.env ]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - ffactory_ffactory_net
+    ports:
+      - "127.0.0.1:8088:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

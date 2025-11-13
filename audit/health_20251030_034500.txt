@@ -1,0 +1,36 @@
+== docker ps (core) ==
+NAME                          IMAGE                          COMMAND                  SERVICE               CREATED          STATUS                          PORTS
+ffactory-ai-reports           ffactory-ai-reporting          "uvicorn reporting:a…"   ai-reporting          27 minutes ago   Up 27 minutes                   127.0.0.1:8080->8080/tcp
+ffactory-correlation-engine   ffactory-correlation-engine    "python engine.py"       correlation-engine    13 minutes ago   Restarting (0) 59 seconds ago   
+ffactory-db-1                 postgres:16                    "docker-entrypoint.s…"   db                    27 minutes ago   Up 27 minutes                   127.0.0.1:5433->5432/tcp
+ffactory-media-forensics      ffactory-media-forensics-pro   "uvicorn service:app…"   media-forensics-pro   27 minutes ago   Up 27 minutes                   
+ffactory-metabase-1           metabase/metabase:latest       "/app/run_metabase.sh"   metabase              27 minutes ago   Up 27 minutes                   127.0.0.1:3000->3000/tcp
+ffactory-minio-1              minio/minio:latest             "/usr/bin/docker-ent…"   minio                 27 minutes ago   Up 27 minutes                   127.0.0.1:9000-9001->9000-9001/tcp
+ffactory-neo4j                neo4j:5                        "tini -g -- /startup…"   neo4j                 13 minutes ago   Up 13 minutes                   127.0.0.1:7474->7474/tcp, 7473/tcp, 127.0.0.1:7687->7687/tcp
+ffactory-neural-core          ffactory-neural-core           "uvicorn neural_brai…"   neural-core           27 minutes ago   Up 27 minutes                   127.0.0.1:8000->8000/tcp
+ffactory-quantum-sec          ffactory-quantum-security      "uvicorn qs:app --ho…"   quantum-security      27 minutes ago   Up 27 minutes                   
+ffactory-redis-1              redis:7-alpine                 "docker-entrypoint.s…"   redis                 27 minutes ago   Up 27 minutes                   127.0.0.1:6379->6379/tcp
+ffactory-social-intel         ffactory-social-intelligence   "uvicorn social:app …"   social-intelligence   27 minutes ago   Up 27 minutes                   
+== docker ps (apps) ==
+service "api" depends on undefined service "redis": invalid compose project
+== docker ps (bots) ==
+NAME                          IMAGE                          COMMAND                  SERVICE               CREATED          STATUS                              PORTS
+ffactory-ai-reports           ffactory-ai-reporting          "uvicorn reporting:a…"   ai-reporting          27 minutes ago   Up 27 minutes                       127.0.0.1:8080->8080/tcp
+ffactory-correlation-engine   ffactory-correlation-engine    "python engine.py"       correlation-engine    13 minutes ago   Restarting (0) About a minute ago   
+ffactory-db-1                 postgres:16                    "docker-entrypoint.s…"   db                    27 minutes ago   Up 27 minutes                       127.0.0.1:5433->5432/tcp
+ffactory-media-forensics      ffactory-media-forensics-pro   "uvicorn service:app…"   media-forensics-pro   27 minutes ago   Up 27 minutes                       
+ffactory-metabase-1           metabase/metabase:latest       "/app/run_metabase.sh"   metabase              27 minutes ago   Up 27 minutes                       127.0.0.1:3000->3000/tcp
+ffactory-minio-1              minio/minio:latest             "/usr/bin/docker-ent…"   minio                 27 minutes ago   Up 27 minutes                       127.0.0.1:9000-9001->9000-9001/tcp
+ffactory-neo4j                neo4j:5                        "tini -g -- /startup…"   neo4j                 13 minutes ago   Up 13 minutes                       127.0.0.1:7474->7474/tcp, 7473/tcp, 127.0.0.1:7687->7687/tcp
+ffactory-neural-core          ffactory-neural-core           "uvicorn neural_brai…"   neural-core           27 minutes ago   Up 27 minutes                       127.0.0.1:8000->8000/tcp
+ffactory-quantum-sec          ffactory-quantum-security      "uvicorn qs:app --ho…"   quantum-security      27 minutes ago   Up 27 minutes                       
+ffactory-redis-1              redis:7-alpine                 "docker-entrypoint.s…"   redis                 27 minutes ago   Up 27 minutes                       127.0.0.1:6379->6379/tcp
+ffactory-social-intel         ffactory-social-intelligence   "uvicorn social:app …"   social-intelligence   27 minutes ago   Up 27 minutes                       
+1
+[OK]  postgres analytics:5433
+[OK]  redis 6379
+[OK]  minio 9001
+[OK]  metabase 3000
+[OK]  neo4j 7474
+[OK]  disk / 15%
+[OK]  disk /opt/ffactory 15%

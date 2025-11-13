@@ -1,0 +1,63 @@
+{
+  "events": [
+    {
+      "timestamp": "2025-11-01T03:32:07+03:00",
+      "event": "health_check",
+      "details": "periodic"
+    },
+    {
+      "timestamp": "2025-11-01T03:32:21+03:00",
+      "event": "health_check",
+      "details": "periodic"
+    },
+    {
+      "timestamp": "2025-11-01T03:32:58+03:00",
+      "event": "health_check",
+      "details": "periodic"
+    },
+    {
+      "timestamp": "2025-11-01T03:38:17+03:00",
+      "event": "health_check",
+      "details": "periodic"
+    },
+    {
+      "timestamp": "2025-11-01T03:38:58+03:00",
+      "event": "service_restart",
+      "details": "frontend-dashboard"
+    },
+    {
+      "timestamp": "2025-11-01T03:40:30+03:00",
+      "event": "health_check",
+      "details": "periodic"
+    },
+    {
+      "timestamp": "2025-11-01T03:43:59+03:00",
+      "event": "health_check",
+      "details": "periodic"
+    },
+    {
+      "timestamp": "2025-11-01T03:46:04+03:00",
+      "event": "health_check",
+      "details": "periodic"
+    },
+    {
+      "timestamp": "2025-11-01T03:46:34+03:00",
+      "event": "health_check",
+      "details": "periodic"
+    },
+    {
+      "timestamp": "2025-11-01T04:01:44+03:00",
+      "event": "health_check",
+      "details": "periodic"
+    }
+  ],
+  "services": {
+    "frontend-dashboard": {
+      "last_seen": "2025-11-01T03:38:58+03:00",
+      "last_status": "restarted",
+      "last_port": "3001",
+      "restart_count": 1
+    }
+  },
+  "health_history": []
+}

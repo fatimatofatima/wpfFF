@@ -1,0 +1,44 @@
+{
+  "ts": "20251030_025327",
+  "disk": {
+    "root": "11",
+    "data": "11"
+  },
+  "docker_stats": [
+    {
+      "name": "ffactory-bot-nextwin-1",
+      "cpu": "0.00%",
+      "mem": "33.82MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-ollama-1",
+      "cpu": "0.00%",
+      "mem": "145.2MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-bot-admin-1",
+      "cpu": "0.00%",
+      "mem": "29.09MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-metabase-1",
+      "cpu": "2.59%",
+      "mem": "1.027GiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-minio-1",
+      "cpu": "0.08%",
+      "mem": "71.47MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-redis-1",
+      "cpu": "0.99%",
+      "mem": "3.16MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-db-1",
+      "cpu": "0.02%",
+      "mem": "24.73MiB / 11.68GiB"
+    }
+  ]
+}

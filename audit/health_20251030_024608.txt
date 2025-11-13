@@ -1,0 +1,26 @@
+== docker ps (core)==
+NAME                     IMAGE                      COMMAND                  SERVICE       CREATED          STATUS          PORTS
+ffactory-bot-admin-1     ffactory-bot-admin         "python -u /app/bot.…"   bot-admin     24 minutes ago   Up 16 minutes   
+ffactory-bot-nextwin-1   ffactory-bot-nextwin       "python -u /app/bot.…"   bot-nextwin   10 minutes ago   Up 10 minutes   
+ffactory-db-1            postgres:16                "docker-entrypoint.s…"   db            40 minutes ago   Up 40 minutes   127.0.0.1:5433->5432/tcp
+ffactory-metabase-1      metabase/metabase:latest   "/app/run_metabase.sh"   metabase      40 minutes ago   Up 40 minutes   127.0.0.1:3000->3000/tcp
+ffactory-minio-1         minio/minio:latest         "/usr/bin/docker-ent…"   minio         40 minutes ago   Up 40 minutes   127.0.0.1:9000-9001->9000-9001/tcp
+ffactory-ollama-1        ollama/ollama:latest       "/bin/ollama serve"      ollama        14 minutes ago   Up 14 minutes   127.0.0.1:11434->11434/tcp
+ffactory-redis-1         redis:7-alpine             "docker-entrypoint.s…"   redis         40 minutes ago   Up 40 minutes   127.0.0.1:6379->6379/tcp
+== docker ps (apps)==
+service "bot-admin" depends on undefined service "redis": invalid compose project
+== docker ps (bots)==
+NAME                     IMAGE                      COMMAND                  SERVICE       CREATED          STATUS          PORTS
+ffactory-bot-admin-1     ffactory-bot-admin         "python -u /app/bot.…"   bot-admin     24 minutes ago   Up 16 minutes   
+ffactory-bot-nextwin-1   ffactory-bot-nextwin       "python -u /app/bot.…"   bot-nextwin   10 minutes ago   Up 10 minutes   
+ffactory-db-1            postgres:16                "docker-entrypoint.s…"   db            40 minutes ago   Up 40 minutes   127.0.0.1:5433->5432/tcp
+ffactory-metabase-1      metabase/metabase:latest   "/app/run_metabase.sh"   metabase      40 minutes ago   Up 40 minutes   127.0.0.1:3000->3000/tcp
+ffactory-minio-1         minio/minio:latest         "/usr/bin/docker-ent…"   minio         40 minutes ago   Up 40 minutes   127.0.0.1:9000-9001->9000-9001/tcp
+ffactory-ollama-1        ollama/ollama:latest       "/bin/ollama serve"      ollama        14 minutes ago   Up 14 minutes   127.0.0.1:11434->11434/tcp
+ffactory-redis-1         redis:7-alpine             "docker-entrypoint.s…"   redis         40 minutes ago   Up 40 minutes   127.0.0.1:6379->6379/tcp
+== services ==
+[OK]  db up
+[OK]  redis up
+[OK]  minio up
+[OK]  metabase up
+[OK]  postgres analytics:5433

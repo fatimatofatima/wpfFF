@@ -1,0 +1,5 @@
+services:
+  api_gateway:          { environment: { DB_HOST: db, DB_PORT: "5432" } }
+  investigation_api:    { environment: { DB_HOST: db, DB_PORT: "5432" } }
+  correlation_engine:   { environment: { DB_HOST: db, DB_PORT: "5432" } }
+  behavioral_analytics: { environment: { DB_HOST: db, DB_PORT: "5432" } }

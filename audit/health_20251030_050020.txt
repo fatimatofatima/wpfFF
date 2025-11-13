@@ -1,0 +1,54 @@
+== FFactory Advanced Health Report: 20251030_050020 ==
+  - ffactory-correlation-engine: running (Up 43 minutes)
+  - ffactory-metabase-1: running (Up 43 minutes)
+  - ffactory-minio-1: running (Up 43 minutes)
+  - ffactory-db-1: running (Up 43 minutes)
+  - ffactory-neo4j: running (Up 43 minutes)
+  - ffactory-redis-1: running (Up 43 minutes)
+== Top CPU/Mem ==
+  - ffactory-metabase-1: 7.37% CPU | 1.059GiB / 11.68GiB
+  - ffactory-db-1: 1.97% CPU | 27.27MiB / 11.68GiB
+  - ffactory-neo4j: 1.53% CPU | 443.5MiB / 11.68GiB
+  - ffactory-redis-1: 0.91% CPU | 6.258MiB / 11.68GiB
+  - ffactory-correlation-engine: 0.30% CPU | 80.18MiB / 11.68GiB
+== Internal Service Checks ==
+[OK] Postgres: reachable on 127.0.0.1:5433.
+[OK] Redis: reachable.
+[OK] MinIO ready.
+[OK] Ollama API reachable.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_async_compat/network/_util.py", line 180, in _dns_resolver
+    info = NetworkUtil.get_address_info(
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_async_compat/network/_util.py", line 166, in get_address_info
+    return socket.getaddrinfo(host, port, family, type, proto, flags)
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_sync/work/session.py", line 305, in run
+    self._connect(self._config.default_access_mode)
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_sync/work/session.py", line 126, in _connect
+    super()._connect(
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_sync/work/workspace.py", line 181, in _connect
+    self._connection = self._pool.acquire(**acquire_kwargs_)
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_sync/io/_pool.py", line 678, in acquire
+    return self._acquire(
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_sync/io/_pool.py", line 418, in _acquire
+    return connection_creator()
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_sync/io/_pool.py", line 231, in connection_creator
+    connection = self.opener(
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_sync/io/_pool.py", line 638, in opener
+    return Bolt.open(
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_sync/io/_bolt.py", line 367, in open
+    s, protocol_version = BoltSocket.connect(
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_sync/io/_bolt_socket.py", line 320, in connect
+    for resolved_address in resolved_addresses:
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_async_compat/network/_util.py", line 244, in resolve_address
+    for address_dns_resolved in NetworkUtil._dns_resolver(
+  File "/usr/local/lib/python3.10/dist-packages/neo4j/_async_compat/network/_util.py", line 197, in _dns_resolver
+    raise err_cls(
+neo4j.exceptions.ServiceUnavailable: Failed to DNS resolve address neo4j:7687: [Errno -2] Name or service not known

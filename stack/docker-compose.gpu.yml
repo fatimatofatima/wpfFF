@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  asr-engine:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+  neural-core:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia  
+              count: 1
+              capabilities: [gpu]

@@ -1,0 +1,24 @@
+services:
+  vision:
+    image: ffactory/vision-engine:latest
+    container_name: ffactory_vision
+    restart: unless-stopped
+    networks: [ ffactory_ffactory_net ]
+    ports:
+      - "127.0.0.1:8081:8080"
+
+  media_forensics:
+    image: ffactory/media-forensics:latest
+    container_name: ffactory_media_forensics
+    restart: unless-stopped
+    networks: [ ffactory_ffactory_net ]
+    ports:
+      - "127.0.0.1:8082:8080"
+
+  hashset:
+    image: ffactory/hashset-service:latest
+    container_name: ffactory_hashset
+    restart: unless-stopped
+    networks: [ ffactory_ffactory_net ]
+    ports:
+      - "127.0.0.1:8083:8080"

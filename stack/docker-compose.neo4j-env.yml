@@ -1,0 +1,4 @@
+services:
+  api_gateway:        { environment: { NEO4J_HOST: neo4j, NEO4J_PORT: "7687" } }
+  investigation_api:  { environment: { NEO4J_HOST: neo4j, NEO4J_PORT: "7687" } }
+  correlation_engine: { environment: { NEO4J_HOST: neo4j, NEO4J_PORT: "7687" } }

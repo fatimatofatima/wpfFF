@@ -1,0 +1,44 @@
+name: ffactory
+networks: { ffactory_ffactory_net: { external: true } }
+services:
+  asr-engine:
+    build: { context: ../apps/asr-engine, dockerfile: Dockerfile }
+    container_name: ffactory_asr
+    env_file: [ ../.env ]
+    depends_on: { db: { condition: service_healthy } }
+    networks: [ ffactory_ffactory_net ]
+    ports: [ "127.0.0.1:8086:8080" ]
+    healthcheck: { test: ["CMD","wget","-qO-","http://localhost:8080/health"], interval: 10s, timeout: 5s, retries: 40 }
+  nlp:
+    build: { context: ../apps/nlp, dockerfile: Dockerfile }
+    container_name: ffactory_nlp
+    env_file: [ ../.env ]
+    networks: [ ffactory_ffactory_net ]
+    ports: [ "127.0.0.1:8000:8080" ]
+    healthcheck: { test: ["CMD","wget","-qO-","http://localhost:8080/health"], interval: 10s, timeout: 5s, retries: 40 }
+  correlation:
+    build: { context: ../apps/correlation, dockerfile: Dockerfile }
+    container_name: ffactory_correlation
+    env_file: [ ../.env ]
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@ffactory_db:5432/${POSTGRES_DB}
+      - NEO4J_URL=bolt://ffactory_neo4j:7687
+    depends_on:
+      db: { condition: service_healthy }
+      neo4j: { condition: service_healthy }
+    networks: [ ffactory_ffactory_net ]
+    ports: [ "127.0.0.1:8170:8080" ]
+    healthcheck: { test: ["CMD","wget","-qO-","http://localhost:8080/health"], interval: 10s, timeout: 5s, retries: 40 }
+  relationship-intel:
+    build: { context: ../apps/relationship-intel, dockerfile: Dockerfile }
+    container_name: ffactory_social_correlator
+    env_file: [ ../.env ]
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@ffactory_db:5432/${POSTGRES_DB}
+      - NEO4J_URL=bolt://ffactory_neo4j:7687
+    depends_on:
+      db: { condition: service_healthy }
+      neo4j: { condition: service_healthy }
+    networks: [ ffactory_ffactory_net ]
+    ports: [ "127.0.0.1:8088:8080" ]
+    healthcheck: { test: ["CMD","wget","-qO-","http://localhost:8080/health"], interval: 10s, timeout: 5s, retries: 40 }

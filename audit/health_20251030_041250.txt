@@ -1,0 +1,17 @@
+== FFactory Advanced Health Report: 20251030_041250 ==
+  - ffactory-correlation-engine: running (Up Less than a second)
+  - ffactory-metabase-1: running (Up Less than a second)
+  - ffactory-minio-1: running (Up 1 second)
+  - ffactory-neo4j: running (Up 1 second)
+  - ffactory-redis-1: running (Up 1 second)
+  - ffactory-db-1: running (Up 1 second)
+== Top CPU/Mem ==
+  - ffactory-metabase-1: 102.34% CPU | 14.75MiB / 11.68GiB
+  - ffactory-neo4j: 92.88% CPU | 31.75MiB / 11.68GiB
+  - ffactory-db-1: 2.56% CPU | 17.98MiB / 11.68GiB
+  - ffactory-redis-1: 0.94% CPU | 3.121MiB / 11.68GiB
+  - ffactory-minio-1: 0.15% CPU | 66.01MiB / 11.68GiB
+== Internal Service Checks ==
+[OK] Postgres: reachable on 127.0.0.1:5433.
+[OK] Redis: reachable.
+[OK] MinIO ready.

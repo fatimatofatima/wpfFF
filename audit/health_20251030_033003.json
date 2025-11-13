@@ -1,0 +1,54 @@
+{
+  "ts": "20251030_033003",
+  "disk": {
+    "root": "15",
+    "data": "15"
+  },
+  "docker_stats": [
+    {
+      "name": "ffactory-media-forensics",
+      "cpu": "0.26%",
+      "mem": "38.56MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-neural-core",
+      "cpu": "0.25%",
+      "mem": "42.26MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-quantum-sec",
+      "cpu": "0.21%",
+      "mem": "33.65MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-ai-reports",
+      "cpu": "0.39%",
+      "mem": "39.13MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-social-intel",
+      "cpu": "0.22%",
+      "mem": "37.74MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-metabase-1",
+      "cpu": "3.46%",
+      "mem": "1.088GiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-db-1",
+      "cpu": "0.00%",
+      "mem": "21.67MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-redis-1",
+      "cpu": "1.03%",
+      "mem": "3.938MiB / 11.68GiB"
+    },
+    {
+      "name": "ffactory-minio-1",
+      "cpu": "0.19%",
+      "mem": "69.12MiB / 11.68GiB"
+    }
+  ]
+}

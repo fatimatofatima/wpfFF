@@ -1,0 +1,55 @@
+name: ffactory
+networks: { ffactory_ffactory_net: { external: true } }
+
+services:
+  vision-engine:
+    build: { context: ../apps/vision-engine, dockerfile: Dockerfile }
+    container_name: ffactory_vision
+    networks: [ ffactory_ffactory_net ]
+    ports: [ "127.0.0.1:8081:8081" ]
+    healthcheck:
+      test: ["CMD","curl","-fsS","http://127.0.0.1:8081/health"]
+      interval: 10s; timeout: 5s; retries: 40
+
+  media-forensics:
+    build: { context: ../apps/media-forensics, dockerfile: Dockerfile }
+    container_name: ffactory_media_forensics
+    networks: [ ffactory_ffactory_net ]
+    ports: [ "127.0.0.1:8082:8082" ]
+    healthcheck:
+      test: ["CMD","curl","-fsS","http://127.0.0.1:8082/health"]
+      interval: 10s; timeout: 5s; retries: 40
+
+  hashset-service:
+    build: { context: ../apps/hashset-service, dockerfile: Dockerfile }
+    container_name: ffactory_hashset
+    networks: [ ffactory_ffactory_net ]
+    volumes: [ "/opt/ffactory/data/hashsets:/data/hashsets" ]
+    ports: [ "127.0.0.1:8083:8083" ]
+    healthcheck:
+      test: ["CMD","curl","-fsS","http://127.0.0.1:8083/health"]
+      interval: 10s; timeout: 5s; retries: 40
+
+  video-prober:
+    build: { context: ../apps/video-prober, dockerfile: Dockerfile }
+    container_name: ffactory_vprobe
+    networks: [ ffactory_ffactory_net ]
+    ports: [ "127.0.0.1:8088:8088" ]
+    healthcheck:
+      test: ["CMD","curl","-fsS","http://127.0.0.1:8088/health"]
+      interval: 10s; timeout: 5s; retries: 40
+
+  evidence-uploader:
+    build: { context: ../apps/evidence-uploader, dockerfile: Dockerfile }
+    container_name: ffactory_evidence_uploader
+    env_file: [ ../.env ]
+    environment:
+      - S3_ENDPOINT=ffactory_minio:9000
+      - S3_SECURE=0
+      - MINIO_ROOT_USER=$${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=$${MINIO_ROOT_PASSWORD}
+    networks: [ ffactory_ffactory_net ]
+    ports: [ "127.0.0.1:8089:8089" ]
+    healthcheck:
+      test: ["CMD","curl","-fsS","http://127.0.0.1:8089/health"]
+      interval: 10s; timeout: 5s; retries: 40
